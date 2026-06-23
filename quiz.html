@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebDev Quiz Master - Test Your Coding Knowledge</title>
+    <!-- Importing our custom stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main wrapper for the glassmorphic quiz card -->
+    <div class="quiz-container">
+        
+        <!-- Header Actions: Toggles and Restarts -->
+        <div class="header-actions">
+            <button class="action-circle-btn" id="restart-header-btn" onclick="confirmRestartQuiz()" aria-label="Restart Quiz" title="Restart Quiz" style="display: none;">
+                🔄
+            </button>
+            <button class="action-circle-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme" title="Toggle Theme">
+                🌙
+            </button>
+        </div>
+
+        <!-- Dynamic Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-card">
+                <span class="welcome-icon" role="img" aria-label="Rocket">🚀</span>
+                <h1>Quiz Master</h1>
+                <p class="subtitle">Test your frontend web development skills with these fun multiple-choice questions!</p>
+                <button class="btn-primary" onclick="startQuiz()">
+                    Start Quiz <span class="arrow">&rarr;</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dynamic Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <!-- Visual Progress Bar -->
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-bar"></div>
+            </div>
+            
+            <!-- Metadata Row: Progress text and CountDown Timer -->
+            <div class="quiz-meta">
+                <span id="progress-text" class="progress-text">Question 1 of 10</span>
+                <div id="timer-pill" class="timer-pill">
+                    <span class="timer-icon">⏱️</span>
+                    <span id="timer-sec">15</span>s
+                </div>
+            </div>
+
+            <!-- Dynamic Question Text -->
+            <h2 id="question-text">Loading Question...</h2>
+
+            <!-- Dynamic Options List -->
+            <div class="options-list" id="options-container">
+                <!-- Javascript will insert options buttons here dynamically -->
+            </div>
+
+            <!-- Quiz Navigation Footer -->
+            <div class="quiz-footer">
+                <button class="btn-primary" id="next-btn" onclick="nextQuestion()" disabled>
+                    Next Question <span class="arrow">&rarr;</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dynamic Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-card">
+                <h1>Quiz Completed!</h1>
+                <p class="subtitle">Here is how you performed:</p>
+
+                <!-- Visual Score Badge -->
+                <div class="score-circle-container">
+                    <div class="score-circle">
+                        <span class="score-number" id="score-display">0/0</span>
+                        <span class="score-label">Score</span>
+                    </div>
+                </div>
+
+                <!-- Custom feedback text -->
+                <h3 class="feedback-text" id="feedback-text">Good Job!</h3>
+                <p class="feedback-desc" id="feedback-desc">You got some answers right, but there's room for improvement.</p>
+
+                <!-- Detailed review of correct/incorrect questions -->
+                <h4 class="review-header">Review Answers</h4>
+                <div class="review-list" id="review-container">
+                    <!-- Javascript will insert question review items here dynamically -->
+                </div>
+
+                <!-- Action Button to Restart -->
+                <button class="btn-primary" onclick="restartQuiz()">
+                    Try Again <span class="arrow">&larr;</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Custom Modal for Restart Confirmation -->
+    <div id="restart-modal" class="modal-overlay">
+        <div class="modal-card">
+            <span class="modal-icon">⚠️</span>
+            <h3>Restart Quiz?</h3>
+            <p>Are you sure you want to restart the quiz? Your current progress will be lost.</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeRestartModal()">Cancel</button>
+                <button class="btn-primary" onclick="confirmRestart()">Restart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Importing our beginner-friendly quiz script -->
+    <script src="script.js"></script>
+
+</body>
+</html>
